@@ -1,5 +1,8 @@
+
 import 'package:flutter/material.dart';
+
 import 'app_routes.dart';
+import 'screens/main_screen.dart';
 import 'utils/app_styles.dart';
 
 void main() {
@@ -14,6 +17,7 @@ class TravelBookingApp extends StatelessWidget {
     return MaterialApp(
       title: 'Fly & Stay',
       debugShowCheckedModeBanner: false,
+
       theme: ThemeData(
         useMaterial3: true,
         scaffoldBackgroundColor: AppStyles.background,
@@ -21,7 +25,9 @@ class TravelBookingApp extends StatelessWidget {
           seedColor: AppStyles.primary,
         ),
       ),
-      initialRoute: AppRoutes.home,
+
+      home: const MainScreen(),
+
       onGenerateRoute: AppRoutes.generate,
     );
   }

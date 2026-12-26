@@ -7,7 +7,12 @@ import '../app_routes.dart';
 import '../widgets/ticket_view.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final VoidCallback? onExploreTap;
+
+  const HomeScreen({
+    super.key,
+    this.onExploreTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +29,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 20),
 
             SearchBox(
-              onTap: () {
+              onTap: onExploreTap ?? () {
                 Navigator.pushNamed(
                   context,
                   AppRoutes.search,
